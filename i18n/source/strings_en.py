@@ -572,7 +572,7 @@ EN = {
     "ステップ4：スコアを見て振り返るイメージ": "Step 4: review with your score",
     "ScooPitch 練習用トピック": "ScooPitch practice topic",
     "※練習用に作成した架空のニュースです": "Note: this is a fictional news story written for practice.",
-    "運営：Atak Consultant合同会社（東京都新宿区）　お問い合わせ：": "Operated by Atak Consultant LLC (Shinjuku, Tokyo, Japan)　Contact: ",
+    "運営：Atak Consultant合同会社（〒160-0023 東京都新宿区西新宿3丁目3番13号 西新宿水間ビル2F）　お問い合わせ：": "Operated by Atak Consultant LLC (〒160-0023 東京都新宿区西新宿3丁目3番13号 西新宿水間ビル2F, Japan)　Contact: ",
     # 会話中の「準備」機能
     "司会のあなたから会議を始めましょう。挨拶・今日の目的・最初の問いかけの順に話すとスムーズです。": "You're the facilitator, so open the meeting. Greet everyone, state today's purpose, then ask a first question.",
     "あなたから話し始めましょう。記事の話題を紹介して、自分の考えを伝えてみましょう。": "You start. Introduce the topic of the article and share what you think.",
