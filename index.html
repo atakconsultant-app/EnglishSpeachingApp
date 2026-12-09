@@ -7188,10 +7188,8 @@ function renderVoiceStatus(){
     const hit = [...ttsCache.entries()].reverse().find(([k]) => k.startsWith([p.accent, p.gender, p.age, p.rate].join('|') + '|'));
     const v = hit ? String(hit[1].voice || '') : '';
     el.textContent = !hit
-      ? t('高品質な AI 音声（ElevenLabs または Azure）で読み上げます。「試聴する」を押すと、使っている声の名前が表示されます。')
-      : v.startsWith('ElevenLabs:')
-        ? t('読み上げ音声: {name}（ElevenLabs）', {name: v.slice(11)})
-        : t('読み上げ音声: {name}（Azure ニューラル音声）', {name: v.replace(/^en-\w+-|Neural$/g, '') + ' · ' + v.slice(0, 5)});
+      ? t('高品質な AI 音声（Azure ニューラル音声）で読み上げます。「試聴する」を押すと、使っている声の名前が表示されます。')
+      : t('読み上げ音声: {name}（Azure ニューラル音声）', {name: v.replace(/^en-\w+-|Neural$/g, '') + ' · ' + v.slice(0, 5)});
     return;
   }
   if(!('speechSynthesis' in window)) return;
