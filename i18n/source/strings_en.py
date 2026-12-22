@@ -8,10 +8,6 @@ EN = {
     # ── strings_ui ──
     "ScooPitch（スクーピッチ）｜ニュースで話すAI英会話": "ScooPitch — Speak English with AI about the news",
     "ScooPitch ホームに戻る": "Back to ScooPitch home",
-    "デザイン案の切り替え": "Switch design",
-    "スタジオ": "Studio",
-    "プレイフル": "Playful",
-    "ギャラリー": "Gallery",
     "戻る": "Back",
     "ログイン": "Log in",
     "無料で始める": "Start for free",

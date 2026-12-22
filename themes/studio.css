@@ -175,6 +175,3 @@ textarea { border-radius: 16px; }
   .end-session-btn, .back-btn, .add-vocab-btn, .strip-expand, .voice-cancel, .topic-chip,
   .cat-card, .mode-card, .level-btn { transition: none; }
 }
-
-.theme-switch { background: var(--surface3); border: none; }
-.theme-switch button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(17,17,24,.12); }
