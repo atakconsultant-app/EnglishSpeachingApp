@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="studio">
 <head>
 <meta charset="UTF-8">
+<script>/* ログイン中の人だけ、ログインの確認が終わるまで画面を隠す（ログイン後の画面に切り替わる前に紹介ページが一瞬見えないように）。
+   ログインしていない人と Google などの機械には、HTML を読み込んだ時点から紹介ページを見せる */
+try{for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i)||'')){document.documentElement.classList.add('auth-loading');break;}}}catch(e){}</script>
 <script src="i18n.js"></script>
 <script>/* i18n.js が読み込めなかったときも日本語で動くようにする */
 if(!window.I18N){window.I18N={lang:'ja',locale:'ja-JP',aiLanguage:'Japanese',home:'Japan',homeShort:'Japan',langs:{ja:{name:'日本語'}},order:['ja'],
@@ -1257,16 +1260,8 @@ button,input,textarea{font-family:inherit;}
 .vocab-panel-title .ic{width:20px;height:20px;}
 .vocab-fab .ic{width:20px;height:20px;}
 
-/* ─── Design switcher ─── */
-.theme-switch{display:flex;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);}
-.theme-switch button{border:none;background:none;color:var(--text-sub);font:500 11px/1 var(--font-sans);padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;}
-.theme-switch button:hover{color:var(--text);}
-.theme-switch button[aria-pressed="true"]{background:var(--accent-dim);color:var(--accent);font-weight:700;}
-.theme-switch .ts-label{margin-left:4px;}
-
 /* Responsive */
 @media(max-width:600px){
-  .theme-switch .ts-label{display:none;}
   header{padding:12px 16px;}
   .cat-hero{padding:20px 16px 14px;}
   .cat-hero-title{font-size:24px;}
@@ -1292,9 +1287,6 @@ button,input,textarea{font-family:inherit;}
   .input-bar{padding:10px 14px 14px;}
   .score-row{gap:6px;}
 }
-/* デザイン案の切り替え（A/B/C）は公開版では出さない（確認用には URL に ?theme=playful などを付ける） */
-.theme-switch{display:none !important;}
-
 /* ─── ログイン前（紹介・ログイン画面）はロゴを大きく ─── */
 body.is-guest header .wordmark{font-size:40px;}
 body.is-guest header{padding-top:14px;padding-bottom:12px;}
@@ -1407,19 +1399,8 @@ html[lang="en"] .cat-card.has-video{--cat-label-h:44px;}
 <script src="intro-fx.js" defer></script>
 <link rel="stylesheet" href="pages.css">
 <script src="analytics.js" defer></script>
-<script>
-const THEMES=['studio','playful','gallery'];
-function applyTheme(t){
-  if(!THEMES.includes(t)) t='studio';
-  document.documentElement.dataset.theme=t;
-  document.getElementById('theme-css').href='themes/'+t+'.css';
-  try{localStorage.setItem('ns-theme',t);}catch(e){}
-  document.querySelectorAll('.theme-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===t)));
-}
-applyTheme(new URLSearchParams(location.search).get('theme')||(()=>{try{return localStorage.getItem('ns-theme');}catch(e){return null;}})());
-</script>
 </head>
-<body class="auth-loading is-guest">
+<body class="is-guest on-intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
@@ -1474,11 +1455,6 @@ applyTheme(new URLSearchParams(location.search).get('theme')||(()=>{try{return l
     <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>
     <select id="lang-select" aria-label="言語 / Language"></select>
   </label>
-  <div class="theme-switch" role="group" aria-label="デザイン案の切り替え">
-    <button type="button" data-theme="studio" onclick="applyTheme('studio')">A<span class="ts-label">スタジオ</span></button>
-    <button type="button" data-theme="playful" onclick="applyTheme('playful')">B<span class="ts-label">プレイフル</span></button>
-    <button type="button" data-theme="gallery" onclick="applyTheme('gallery')">C<span class="ts-label">ギャラリー</span></button>
-  </div>
   <button class="back-btn" id="back-btn" onclick="goBack()">
     <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
     戻る
@@ -1521,7 +1497,7 @@ applyTheme(new URLSearchParams(location.search).get('theme')||(()=>{try{return l
 <div class="app-main">
 
 <!-- ════ SCREEN 0 — アプリ紹介 ════ -->
-<main class="screen" id="s-intro" aria-label="ScooPitch の紹介">
+<main class="screen active" id="s-intro" aria-label="ScooPitch の紹介">
   <section class="intro-section hero">
     <div class="hero-copy">
       <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>AI × 最新ニュースで英会話</span>
@@ -1599,28 +1575,23 @@ applyTheme(new URLSearchParams(location.search).get('theme')||(()=>{try{return l
       <h2 class="intro-h2" id="steps-h">はじめ方は、かんたん4ステップ</h2>
       <p class="intro-lead">登録したらすぐに、今日のニュースで話しはじめられます。</p>
     </div>
-    <div class="steps-progress" aria-hidden="true"><span class="steps-progress-bar"></span></div>
     <div class="steps-stage">
-    <div class="steps-ring" aria-hidden="true">
-      <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52" pathLength="100"/></svg>
-      <div class="steps-ring-label"><strong class="steps-ring-num">1</strong><span>/ 4</span></div>
-    </div>
     <div class="steps-chat-head" aria-hidden="true"><span class="steps-chat-avatar">AI</span><span><b>ScooPitch Coach</b><small>オンライン</small></span></div>
     <ol class="steps-list">
       <li class="step-item" data-reveal style="--i:0">
-        <span class="step-num" aria-hidden="true">1</span><span class="step-avatar" aria-hidden="true">AI</span>
+        <span class="step-avatar" aria-hidden="true">AI</span>
         <div class="step-body"><img class="step-img" src="images/step-1.webp" alt="ステップ1：興味のあるカテゴリーを選ぶイメージ" loading="lazy" decoding="async" width="1024" height="1024"><h3 class="step-title">カテゴリーを選ぶ</h3><p class="step-desc">興味のあるニュースから</p></div><span class="step-meta" aria-hidden="true">10:00</span>
       </li>
       <li class="step-item" data-reveal style="--i:1">
-        <span class="step-num" aria-hidden="true">2</span><span class="step-avatar" aria-hidden="true">You</span>
+        <span class="step-avatar" aria-hidden="true">You</span>
         <div class="step-body"><img class="step-img" src="images/step-2.webp" alt="ステップ2：練習モードとレベルを選ぶイメージ" loading="lazy" decoding="async" width="1024" height="1024"><h3 class="step-title">モードとレベルを選ぶ</h3><p class="step-desc">初級〜上級まで対応</p></div><span class="step-meta" aria-hidden="true"><span class="step-read">既読</span>10:01</span>
       </li>
       <li class="step-item" data-reveal style="--i:2">
-        <span class="step-num" aria-hidden="true">3</span><span class="step-avatar" aria-hidden="true">AI</span>
+        <span class="step-avatar" aria-hidden="true">AI</span>
         <div class="step-body"><img class="step-img" src="images/step-3.webp" alt="ステップ3：AIと英語で話すイメージ" loading="lazy" decoding="async" width="1024" height="1024"><h3 class="step-title">AIと英語で話す</h3><p class="step-desc">あなたの意見にAIが問いかけます</p></div><span class="step-meta" aria-hidden="true">10:02</span>
       </li>
       <li class="step-item" data-reveal style="--i:3">
-        <span class="step-num" aria-hidden="true">4</span><span class="step-avatar" aria-hidden="true">You</span>
+        <span class="step-avatar" aria-hidden="true">You</span>
         <div class="step-body"><img class="step-img" src="images/step-4.webp" alt="ステップ4：スコアを見て振り返るイメージ" loading="lazy" decoding="async" width="1024" height="1024"><h3 class="step-title">採点を元に振り返る</h3><p class="step-desc">スコアと改善ポイントで次につなげる</p></div><span class="step-meta" aria-hidden="true"><span class="step-read">既読</span>10:05</span>
       </li>
     </ol>
@@ -1630,22 +1601,6 @@ applyTheme(new URLSearchParams(location.search).get('theme')||(()=>{try{return l
       <svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>これで「話せる」準備は完了です
     </div>
   </section>
-
-  <div class="fx-switcher" id="fx-switcher" hidden>
-    <p class="fx-switcher-title">デザイン案プレビュー</p>
-    <div class="fx-switcher-row" role="group" aria-label="利用手順のデザイン案">
-      <span>手順</span>
-      <button type="button" data-target="fx-steps" data-value="a" aria-pressed="false">A タイムライン</button>
-      <button type="button" data-target="fx-steps" data-value="b" aria-pressed="false">B 進捗バー</button>
-      <button type="button" data-target="fx-steps" data-value="c" aria-pressed="false">C フリップ</button>
-    </div>
-    <div class="fx-switcher-row" role="group" aria-label="利用手順の追加デザイン案">
-      <span>新案</span>
-      <button type="button" data-target="fx-steps" data-value="d" aria-pressed="false">D 横スクロール</button>
-      <button type="button" data-target="fx-steps" data-value="e" aria-pressed="true">E チャット</button>
-      <button type="button" data-target="fx-steps" data-value="f" aria-pressed="false">F リング</button>
-    </div>
-  </div>
 
   <section class="intro-section" aria-labelledby="gallery-h">
     <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>CATEGORIES</span>
@@ -2652,7 +2607,6 @@ applyTheme(new URLSearchParams(location.search).get('theme')||(()=>{try{return l
 </div><!-- /app-body -->
 </div><!-- /app -->
 
-<script>applyTheme(document.documentElement.dataset.theme);</script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="auth-client.js"></script>
@@ -6478,11 +6432,13 @@ function activateScreen(id){
   if(isListening && recognition) recognition.stop();
   document.getElementById('vocab-fab').classList.remove('show');
   document.getElementById('vocab-panel').classList.remove('show');
-  document.querySelectorAll('.screen.active').forEach(s=>s.classList.remove('active'));
   const el = document.getElementById(id);
+  const wasActive = el.classList.contains('active');
+  document.querySelectorAll('.screen.active').forEach(s=>s.classList.remove('active'));
   el.classList.add('active');
-  el.scrollTop = 0;
-  document.body.classList.toggle('on-intro', id === 's-intro');   // 紹介ページはログイン中もメニューを出さない
+  document.body.classList.toggle('on-intro', id === 's-intro');   // 紹介ページはログイン中もメニューを出さず、ページ全体でスクロールする
+  // 別の画面から来たときだけ先頭に戻す（最初から出している紹介ページを、読み込み中にスクロールした人を戻さないように）
+  if(!wasActive){ el.scrollTop = 0; window.scrollTo(0, 0); }
   document.getElementById('back-btn').classList.remove('show');
   updateNavActive();
 }
@@ -6604,9 +6560,11 @@ document.getElementById('contact-form').addEventListener('submit', async e=>{
 });
 
 let currentUserId = null;
+let authResolved = false;   // ページを開いてから、ログインの確認が1回終わったか
 function applySession(session){
   const userId = session ? session.user.id : null;
-  const changed = userId !== currentUserId || document.body.classList.contains('auth-loading');
+  const changed = userId !== currentUserId || !authResolved;
+  authResolved = true;
   currentUserId = userId;
   currentUser = session ? session.user : null;
   renderNavUser();
@@ -6622,7 +6580,7 @@ function applySession(session){
     const wantsLogin = new URLSearchParams(location.search).get('auth');
     if(wantsLogin) openAuth(wantsLogin === 'signup' ? 'signup' : 'login'); else openIntro();
   }
-  document.body.classList.remove('auth-loading');
+  document.documentElement.classList.remove('auth-loading');   // <head> で付けた「ログイン中の人だけ隠す」を外す
 }
 async function signOut(){
   clearTimeout(cloudSaveTimer);
@@ -6895,6 +6853,9 @@ function updateDockHeight(){
 
 (function watchScreens(){
   const obs = new MutationObserver(()=>{
+    // 紹介ページを出しているときだけ、ページ全体でスクロールする作りにする（どの経路で画面が変わっても合わせる）
+    const onIntro = !!document.querySelector('#s-intro.active');
+    if(document.body.classList.contains('on-intro') !== onIntro) document.body.classList.toggle('on-intro', onIntro);
     const inSession = !!document.querySelector('#s-session.active');
     if(document.body.classList.contains('in-session') !== inSession){
       document.body.classList.toggle('in-session', inSession);

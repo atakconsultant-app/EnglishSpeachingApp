@@ -7,10 +7,6 @@ ROWS = [
 # ── 共通・ヘッダー・メニュー ──
 ("ScooPitch（スクーピッチ）｜ニュースで話すAI英会話", "ScooPitch — 뉴스로 말하는 AI 영어 회화", "ScooPitch — 用新聞開口說的 AI 英語會話", "ScooPitch — Parlez anglais avec l'IA sur l'actualité", "ScooPitch — Habla inglés con IA sobre las noticias"),
 ("ScooPitch ホームに戻る", "ScooPitch 홈으로 돌아가기", "回到 ScooPitch 首頁", "Revenir à l'accueil de ScooPitch", "Volver al inicio de ScooPitch"),
-("デザイン案の切り替え", "디자인 시안 전환", "切換設計方案", "Changer de design", "Cambiar de diseño"),
-("スタジオ", "스튜디오", "工作室", "Studio", "Estudio"),
-("プレイフル", "플레이풀", "活潑", "Ludique", "Divertido"),
-("ギャラリー", "갤러리", "藝廊", "Galerie", "Galería"),
 ("戻る", "뒤로", "返回", "Retour", "Atrás"),
 ("ログイン", "로그인", "登入", "Connexion", "Iniciar sesión"),
 ("無料で始める", "무료로 시작하기", "免費開始", "Commencer gratuitement", "Empieza gratis"),

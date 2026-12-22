@@ -2,10 +2,6 @@
 I18N.add('es', {
  "ScooPitch（スクーピッチ）｜ニュースで話すAI英会話": "ScooPitch — Habla inglés con IA sobre las noticias",
  "ScooPitch ホームに戻る": "Volver al inicio de ScooPitch",
- "デザイン案の切り替え": "Cambiar de diseño",
- "スタジオ": "Estudio",
- "プレイフル": "Divertido",
- "ギャラリー": "Galería",
  "戻る": "Atrás",
  "ログイン": "Iniciar sesión",
  "無料で始める": "Empieza gratis",
