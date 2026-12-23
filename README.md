@@ -129,6 +129,18 @@
 - **ログインしていない人には、HTML の時点で紹介ページを見せる**：`#s-intro` は最初から `active`。
   ログイン中の人だけ、`<head>` のスクリプトが `<html>` に `auth-loading` を付けて、確認が終わるまで隠す。
 
+## 費用を抑えた運用（2026-12〜）
+実績として公開を続けるため、費用がほとんどかからない形で動かしている。
+- **無料で提供**：課金はオフのまま（`BILLING_ENABLED` は入れない）。有料プランの説明は、利用規約・特定商取引法に基づく表記・
+  プライバシーポリシーから外し、感想フォームの「月額990円でも使うか」の質問も削除した。課金の仕組み（`api/billing`・`lib/billing.js`・
+  プラン画面）はコードに残してあり、再開するときは文書を git の履歴から戻してから `BILLING_ENABLED=true` にする。
+- **1人あたりの1日の上限**：AI は `AI_DAILY_LIMIT`（入れなければ 60 回）、読み上げは `TTS_DAILY_CHAR_LIMIT`。Azure の環境変数で下げられる。
+- **全体の上限は各サービスの管理画面で**：Claude Console の Spend limits（毎月の上限額）、Azure の予算アラート、
+  Azure AI Speech の価格レベル（F0 は無料の価格レベル。読み上げは月50万文字まで）。
+- **Supabase の一時停止の防止**：`.github/workflows/supabase-keepalive.yml` が週2回、公開キーで小さな読み取りをする。
+  公開リポジトリは 60 日間動きがないと GitHub が定期実行を止めるので、止まったら Actions タブで「Enable workflow」を押す。
+- **ニュース**：GNews の結果は関数のメモリと Supabase の `news_cache` に保存して使い回すので、呼び出し回数は少ない。
+
 ## アクセス解析・広告の効果測定
 
 - `analytics.js` の `CONFIG` に Google アナリティクス 4 の測定ID・Meta ピクセルID・LinkedIn パートナーIDを入れると有効になる（空なら何も読み込まない）。
