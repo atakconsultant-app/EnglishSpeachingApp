@@ -1,0 +1,36 @@
+# Supabase の無料プランは、1週間ほど使われないとプロジェクトが一時停止され、ログインや登録ができなくなる。
+# 利用が少なくても止まらないよう、週2回、公開キーで小さな読み取りを1回だけ行う（費用はかからない）。
+#
+# 注意：このリポジトリは公開なので、60日間リポジトリに動きがないと、GitHub がこの定期実行を自動で止める。
+#       止まったら、GitHub の「Actions」タブでこの workflow（Supabase keep-alive）を開き、「Enable workflow」を押す。
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 3 * * 1,4'   # 毎週 月曜・木曜の 12:17（日本時間）
+  workflow_dispatch:         # 手動でも実行できる
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read one row with the public key
+        env:
+          SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY が設定されていません"; exit 1
+          fi
+          # 古い形式の公開キー（eyJ…）のときだけ Authorization も付ける
+          auth=()
+          case "$SUPABASE_KEY" in eyJ*) auth=(-H "Authorization: Bearer $SUPABASE_KEY");; esac
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+            "${SUPABASE_URL%/}/rest/v1/news_cache?select=key&limit=1" \
+            -H "apikey: $SUPABASE_KEY" "${auth[@]}")
+          echo "Supabase responded: $code"
+          # 2xx 以外（一時停止中・キーの誤り・つながらない）は失敗にして、GitHub からのメールで気づけるようにする
+          case "$code" in 2??) exit 0;; *) exit 1;; esac

@@ -458,18 +458,6 @@
   html[data-theme="studio"] .cat-grid .cat-glyph .ic { width: 15px; height: 15px; }
 }
 
-/* ── 感想：有料になっても使いたいか（ワンタップ） ── */
-.wtp { border: 1px solid var(--border2); border-radius: 14px; padding: 14px 16px; background: var(--surface2); display: flex; flex-direction: column; gap: 10px; }
-.wtp-q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.6; color: var(--text); }
-.wtp-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-.wtp-btn { flex: 1 1 0; min-width: 0; max-width: 220px; justify-content: center; text-align: center; line-height: 1.3; display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border-radius: 999px; border: 1.5px solid var(--border2); background: var(--surface); color: var(--text-sub); font: 700 13px/1.3 var(--font-sans); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
-.wtp-btn .ic { width: 18px; height: 18px; flex-shrink: 0; }
-.wtp-btn:hover { border-color: var(--accent); color: var(--accent); }
-.wtp-btn:disabled { opacity: .6; cursor: wait; }
-.wtp-btn[data-v="yes"][aria-pressed="true"] { border-color: #0f9f7a; color: #0f9f7a; background: #e9f7f1; }
-.wtp-btn[data-v="no"][aria-pressed="true"] { border-color: #c46a12; color: #c46a12; background: #fdf3e7; }
-.wtp-note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-dim); }
-
 /* ── Cookie の同意バナー・設定 ── */
 .consent-banner { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 400; max-width: 560px; margin: 0 auto; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border2); box-shadow: 0 12px 32px rgba(17,17,24,.18); display: flex; flex-direction: column; gap: 10px; }
 .consent-banner p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text); }
